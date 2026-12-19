@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — ABC Cafe</title>
+  <meta name="description" content="Local preview checkout for ABC Cafe demo orders.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23ffd43b'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Demo Checkout</span>
+        <h1>Complete your preview order</h1>
+        <p>Enter your details and choose Pickup, Delivery, or Dine-in.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice-banner" role="note">
+          <strong>Local preview only:</strong> This checkout is a frontend demo. Orders are saved only in your browser. No payment is collected and nothing is sent to a server or kitchen.
+        </div>
+
+        <div id="checkout-success" role="status" aria-live="polite" hidden></div>
+
+        <div id="checkout-empty" class="empty-state" hidden>
+          <h2>No items in your cart</h2>
+          <p>Add something from the menu before previewing checkout.</p>
+          <a class="btn btn-primary" href="menu.html">Browse Menu</a>
+        </div>
+
+        <div class="split-layout" id="checkout-layout">
+          <form class="panel form-stack" id="checkout-form" novalidate>
+            <h2>Your Details</h2>
+
+            <div class="field">
+              <label for="customer-name">Name</label>
+              <input id="customer-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" maxlength="80" required>
+            </div>
+
+            <div class="field">
+              <label for="customer-phone">Phone number</label>
+              <input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 98765 43210" required>
+            </div>
+
+            <fieldset class="field" style="border:0;margin:0;padding:0;min-width:0;">
+              <legend style="font-weight:600;font-size:0.9rem;margin-bottom:0.4rem;padding:0;">Fulfillment option</legend>
+              <div class="fulfillment-options">
+                <label class="option-card is-selected">
+                  <input type="radio" name="fulfillment" value="pickup" checked>
+                  <span>
+                    <span class="option-title">Pickup (In Shop)</span>
+                    <span class="option-desc">Counter pickup · ₹0 fee</span>
+                  </span>
+                </label>
+
+                <label class="option-card">
+                  <input type="radio" name="fulfillment" value="delivery">
+                  <span>
+                    <span class="option-title">Delivery (Thoothukudi Only)</span>
+                    <span class="option-desc">Inside city limits · ₹40 fee</span>
+                  </span>
+                </label>
+
+                <label class="option-card">
+                  <input type="radio" name="fulfillment" value="dine-in">
+                  <span>
+                    <span class="option-title">Dine-in (In Shop)</span>
+                    <span class="option-desc">Table service · ₹0 fee</span>
+                  </span>
+                </label>
+              </div>
+              <span class="field-hint">Orders are available only <strong>in shop</strong> (Pickup / Dine-in) or for delivery <strong>inside Thoothukudi</strong>.</span>
+            </fieldset>
+
+            <div class="field" id="delivery-address-wrap" hidden>
+              <label for="delivery-area">Area inside Thoothukudi</label>
+              <select id="delivery-area" name="deliveryArea">
+                <option value="">Select your area in Thoothukudi</option>
+                <option value="Mattakadai">Mattakadai</option>
+                <option value="Millerpuram">Millerpuram</option>
+                <option value="Bryant Nagar">Bryant Nagar</option>
+                <option value="Palayamkottai Road">Palayamkottai Road</option>
+                <option value="VVD Signal / Beach Road">VVD Signal / Beach Road</option>
+                <option value="Anna Nagar / Caldwell Colony">Anna Nagar / Caldwell Colony</option>
+                <option value="Other area inside Thoothukudi">Other area inside Thoothukudi</option>
+              </select>
+              <label for="customer-address" style="margin-top:0.4rem;">Delivery address (Thoothukudi only)</label>
+              <textarea id="customer-address" name="address" rows="3" autocomplete="street-address" maxlength="250" placeholder="Door number, street name, landmark (inside Thoothukudi only)"></textarea>
+              <span class="field-hint">Delivery is limited to inside Thoothukudi only. Flat ₹40 demo sample fee applied.</span>
+            </div>
+
+            <div class="field" id="dinein-note-wrap" hidden>
+              <label for="table-note">Table note</label>
+              <input id="table-note" name="tableNote" type="text" maxlength="100" placeholder="e.g. Table 3 near window">
+              <span class="field-hint">Optional note for your table inside the cafe.</span>
+            </div>
+
+            <p id="checkout-error" class="form-error" role="alert" aria-live="assertive" hidden></p>
+
+            <button class="btn btn-primary btn-block" type="submit">Place Local Preview Order</button>
+          </form>
+
+          <aside class="panel">
+            <h2>Order Summary</h2>
+            <div id="checkout-summary"></div>
+          </aside>
+        </div>
+
+        <div id="recent-orders"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/menu.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
